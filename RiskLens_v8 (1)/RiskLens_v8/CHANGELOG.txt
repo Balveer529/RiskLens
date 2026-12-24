@@ -1,0 +1,62 @@
+RiskLens v8 - release 8.2 (20 December 2026)
+=============================================
+Complete system enhancement. The 32 questions, their ISO/NIST mappings, the scoring method and your
+stored data are unchanged. Existing data is upgraded in place on first unlock (format version 8);
+nothing is deleted.
+
+NEW
+  Recommendations       One card per weakness with eight parts: weakness (in plain words), why it matters,
+                        possible consequences, corrective action plus the evidence that shows it is done,
+                        priority with a 0-100 priority score and its reasons, expected score improvement,
+                        ISO/NIST references with titles, and timeframe and cost. Grouped into a roadmap:
+                        Immediate (0-14 days), Short (15-30), Medium (31-60), Longer (61-90+). Cost is shown
+                        as low, moderate or investment, from your KES estimate or the effort level.
+  Remediation Tracker   Replaces the Action Centre. Status Pending / In Progress / Completed, Overdue shown
+                        automatically after the target date. Progress, owner, target date, notes, last
+                        update and a change history per action. Filters, search, sorting, a progress chart,
+                        and the risks each action reduces.
+  Maturity and Gap      Explicit targets per domain (default 75%), 1-5 maturity tier, gap size and class,
+                        weighted points, missing and weak controls, projected score if targets are met.
+  Compare Assessments   Pick any two: score and domain deltas, weaknesses resolved / new / still open /
+                        worse, remediation progress and the trend.
+  Framework Coverage    ISO/IEC 27001:2022 Annex A by theme with control titles; NIST CSF 2.0 by function
+                        and category with related subcategories; ISO 27001 clauses 4-10 with the evidence
+                        your answers give. Clear "not a certification" wording throughout.
+  Report Studio         Choose sections, preparer, classification and number of recommendations. Cover,
+                        contents, executive summary, risk position, domain chart, weaknesses, risk register
+                        summary, framework summary, recommendations, roadmap and progress, conclusion and a
+                        method appendix. Print or save as PDF with "Page X of Y" footers.
+  Security Insights     The five findings to understand first, with plain explanations, consequences and
+                        real-world examples; strong points; a searchable glossary. Technical words in the
+                        questions explain themselves when pointed at or focused.
+  Data Health           Recalculates every stored score from its answers and confirms it matches; checks
+                        statuses, dates, duplicate numbers and backup age; safe repair; storage size; any
+                        errors in this session.
+  Dashboard cards       "Risk distribution" and "Remediation progress".
+  Excel                 New sheets: Recommendations, Remediation Tracker, Gap Analysis; the Risk Register
+                        sheet now has 21 columns.
+
+IMPROVED
+  Risk Register         Description, affected domains, weakest controls, recommended mitigation, status
+                        (Open / In treatment / Monitoring / Closed), target date, change history, ISO/NIST
+                        references. Search, level/status/treatment filters and sorting. Accepting a risk
+                        requires a reason; your own risks require a title.
+  Control 360           Plain-language question, business consequences, priority score with reasons, titled
+                        framework references. Saves through the same validated path as the tracker.
+  Assessment            Each question shows a plain-language version under it.
+  Reliability           Friendly message and recovery when the local server is closed; loading bar for
+                        server calls; errors are caught and shown as short messages, never stack traces.
+  Server                Content-Security-Policy and existing security headers on every page; errors written
+                        to data/logs/risklens.log (rotated, 3 x 512 KB); Python 3.8+ check at start.
+  Layout                Tables scroll inside their card on small screens; menu collapses to icons under
+                        1180 px; no horizontal overflow at 1024 or 768 px.
+  Source                The interface code is split into 13 numbered modules (source/modules) instead of two
+                        very large files. build.py joins them; the output is byte-for-byte reproducible.
+
+FIXED
+  Restoring a backup lost each action's KES cost and the dates on confirmed evidence. Both are now kept,
+  together with progress, notes, history, gap targets, workspace layouts and report settings.
+  Card headings inherited the sticky top-bar style in some views.
+  A stray accent bar appeared under the score on narrow screens (a style-name clash).
+  The assessment page overflowed by 49 px on 768 px wide screens.
+  The browser asked for a favicon and logged an error on every start.

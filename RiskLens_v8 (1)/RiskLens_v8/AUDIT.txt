@@ -1,0 +1,53 @@
+RiskLens v8 release 8.2 - audit notes and known limitations
+==========================================================
+
+WHAT WAS CHECKED
+  Scoring       The calculation was reviewed line by line and tested against an independent Python
+                implementation using exact fractions: 150 random answer sets with random whole-percent
+                weights and random breach caps, and 64 business profiles using the wizard's suggested
+                weights. All 214 match to the decimal, including the ranking band. Incomplete answers are
+                refused. Every stored assessment is re-verified on the Data Health page.
+                Method (unchanged): domain % = domain total / 16, rounded half up to 1 decimal; overall =
+                weight-averaged with weights rounded to whole percent; Platinum 85, Gold 70, Silver 50,
+                Bronze 30, else Critical; a reported breach caps the score; a phishing exercise can only
+                lower the related answer.
+  ISO 27001     All 37 referenced controls are valid ISO/IEC 27001:2022 Annex A numbers (A.5.1-5.37,
+                A.6.1-6.8, A.7.1-7.14, A.8.1-8.34) and each mapping was reviewed for fit. Titles are shown.
+  NIST CSF      All 12 referenced categories are NIST CSF 2.0 categories. Supplementary subcategories
+                (for example PR.AA-03, PR.DS-11, DE.CM-09, ID.IM-04) are labelled "related" and are
+                well-formed CSF 2.0 identifiers; two deliberately point to a neighbouring category
+                (anti-malware -> DE.CM-09 monitoring; incident and continuity plans -> ID.IM-04 plan
+                improvement).
+  Content       Question ac_q1 still mentions password "expiry". Current guidance (NIST SP 800-63B) advises
+                against forced periodic changes. The question is kept so earlier answers stay comparable;
+                its plain-language text and recommendation say to change passwords only when compromised.
+  Security      Local only (127.0.0.1); Host and Origin checked on every API call (blocks DNS rebinding and
+                cross-site requests); changes need a per-session token; Content-Security-Policy, nosniff,
+                no-referrer and frame blocking on pages; request size limits; user text is escaped before
+                display (tested with an HTML-injection owner name); errors go to a local log, not the screen.
+  Data          Data is an AES-256 encrypted store in the browser, not a database server. Format upgrades
+                only add or repair fields; nothing is deleted. Invalid backups are refused without touching
+                current data. Backup -> restore round-trip tested for every field added in this release.
+
+TESTS RUN FOR THIS RELEASE  (source/tests, all passing)
+  test_enhancements.py 45   test_ui_core.py 24        test_ui_dashboard.py 29   test_ui_assessment.py 21
+  test_ui_workspace.py 21   test_ui_live.py 18        test_live_engine.py 17    test_device_checks.py 31
+  Total 206 checks. Also: every page opened with no script errors or policy violations; the standalone
+  file opened from disk; the report printed to a 14-page A4 PDF and checked visually.
+
+KNOWN LIMITATIONS
+  - RiskLens is a self-assessment and decision-support tool. Framework references show relevance, not
+    compliance; nothing here is an audit, certification or legal opinion.
+  - Your data lives in one browser at one address (http://127.0.0.1:5000 or the file's location). A
+    different browser, a cleared browser or a different port shows an empty app: keep backups.
+  - The tests ran on Linux. The Windows-only checks (Defender, firewall, BitLocker, ports, accounts and
+    so on) were reviewed but not run on a real Windows PC; file, folder-watch, tripwire and server checks
+    were run. Some Windows checks need administrator rights or Windows Pro and will say "Could not check".
+  - Face unlock needs a camera and could not be exercised in the automated (headless) browser.
+  - The Content-Security-Policy has to allow inline scripts because the whole app is one file; it still
+    blocks outside scripts, frames, plugins and form posts.
+  - Expected improvement per recommendation is counted alone; fixing several at once does not simply add up.
+  - Cost bands use your KES estimate when given, otherwise the effort level of the control: they are rough.
+  - The app file is large (about 11 MB) because face recognition models, charts and Excel support are
+    built in so that it works with no internet.
+  - Earlier releases included a separate Flask version; it is not part of v8.

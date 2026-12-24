@@ -1,0 +1,65 @@
+/* ===================== RiskLens v8: skins ===================== */
+#theme{display:none!important}
+.skinpick{display:flex;align-items:center;gap:7px;padding:2px 2px 4px}.skinpick span{font-size:11px;color:#6f86a6;margin-left:4px}
+.skinpick button{width:22px;height:22px;border-radius:50%;border:2px solid #1f2e48;background:linear-gradient(135deg,var(--a) 50%,var(--b) 50%);cursor:pointer;padding:0}.skinpick button.on{border-color:#fff;box-shadow:0 0 0 2px var(--a)}
+:root{--mono:"JetBrains Mono","Cascadia Mono","Cascadia Code",Consolas,ui-monospace,monospace}
+.eyebrow,th,.side nav .grp,.kp span,.lvm span,.h6main .eyebrow,.lv-hero .eyebrow,.qn,.lvt em,.sv8,.worth{font-family:var(--mono)!important}
+
+/* ---- Midnight HUD (default) ---- */
+:root.dark[data-skin=hud]{--bg:#04070d;--panel:#0a1120;--panel2:#0d1628;--line:#16233a;--text:#e7f0fb;--muted:#7f93ad;--accent:#22d3ee;--accent2:#a78bfa;--radius:10px;--glass:#060b15d9}
+[data-skin=hud] body{background-color:var(--bg);background-image:radial-gradient(900px 500px at 85% -10%,#a78bfa1f,transparent 60%),radial-gradient(800px 500px at 10% -20%,#22d3ee1a,transparent 60%),linear-gradient(#ffffff05 1px,transparent 1px),linear-gradient(90deg,#ffffff05 1px,transparent 1px);background-size:auto,auto,44px 44px,44px 44px;background-attachment:fixed}
+[data-skin=hud] .card,[data-skin=hud] .azcard,[data-skin=hud] .qz,[data-skin=hud] .azlive,[data-skin=hud] .vcard,[data-skin=hud] .thc{border-radius:10px;background:linear-gradient(180deg,#0c1527,#091121);border-color:#18263f}
+[data-skin=hud] .card::after,[data-skin=hud] .azlive::after{content:"";position:absolute;inset:-1px;pointer-events:none;border-radius:10px;opacity:.75;
+  background:linear-gradient(var(--accent),var(--accent)) 0 0/16px 2px no-repeat,linear-gradient(var(--accent),var(--accent)) 0 0/2px 16px no-repeat,linear-gradient(var(--accent2),var(--accent2)) 100% 100%/16px 2px no-repeat,linear-gradient(var(--accent2),var(--accent2)) 100% 100%/2px 16px no-repeat}
+[data-skin=hud] .azlive{position:relative}
+[data-skin=hud] .card h2 svg,[data-skin=hud] .head h2 svg{border-radius:6px;background:#22d3ee14;box-shadow:0 0 0 1px #22d3ee33 inset}
+[data-skin=hud] .btn{border-radius:8px}[data-skin=hud] .btn:not(.ghost):not(.danger):not(.danger8){background:linear-gradient(135deg,#22d3ee,#38bdf8);border-color:#22d3ee;color:#031018;box-shadow:0 0 18px -6px #22d3ee}
+[data-skin=hud] .btn.ghost{border-color:#22d3ee66}[data-skin=hud] .btn.ghost:hover{background:#22d3ee12;box-shadow:0 0 14px -6px #22d3ee}
+[data-skin=hud] header h1{background:linear-gradient(90deg,#e7f0fb,#9fe8f7);-webkit-background-clip:text;background-clip:text;color:transparent}
+[data-skin=hud] header .htxt::before{content:"RISKLENS // CONSOLE";display:block;font:700 10px var(--mono);letter-spacing:.2em;color:#22d3ee;opacity:.8;margin-bottom:2px}
+[data-skin=hud] .side{background:linear-gradient(180deg,#050a14,#04070d)!important;border-right:1px solid #12203a!important}
+[data-skin=hud] .side nav a.on{background:linear-gradient(90deg,#22d3ee22,transparent)!important;color:#67e8f9!important}[data-skin=hud] .side nav a.on:before{background:#22d3ee;box-shadow:0 0 14px #22d3ee}
+[data-skin=hud] .hero6{background:radial-gradient(600px 300px at 0% 0%,#22d3ee2e,transparent 60%),radial-gradient(700px 360px at 100% 100%,#a78bfa38,transparent 60%),linear-gradient(135deg,#040b18,#081a2e 55%,#120f33)}
+[data-skin=hud] .hero6.prem{background:radial-gradient(600px 300px at 0% 0%,#22d3ee2e,transparent 60%),radial-gradient(700px 360px at 100% 100%,#a78bfa38,transparent 60%),linear-gradient(135deg,#040b18,#081a2e 55%,#120f33) padding-box,conic-gradient(from var(--ang),#22d3ee66,#a78bfaaa,#22d3ee22,#22d3ee66) border-box}
+[data-skin=hud] .hero6::after{content:"";position:absolute;inset:0;pointer-events:none;background:repeating-linear-gradient(0deg,#ffffff06 0 1px,transparent 1px 3px);border-radius:inherit}
+[data-skin=hud] table th{color:#5eead4;opacity:.8}
+
+/* ---- Savannah ---- */
+:root.dark[data-skin=savannah]{--bg:#0f0906;--panel:#1a110b;--panel2:#22160e;--line:#3a2818;--text:#f7ede2;--muted:#bba48b;--accent:#f59e0b;--accent2:#e2553a;--glass:#120b07d9}
+[data-skin=savannah] body{background-color:var(--bg);background-image:radial-gradient(900px 500px at 85% -10%,#e2553a24,transparent 60%),radial-gradient(800px 500px at 10% -20%,#f59e0b1f,transparent 60%),repeating-linear-gradient(45deg,#ffffff04 0 2px,transparent 2px 22px),repeating-linear-gradient(-45deg,#ffffff04 0 2px,transparent 2px 22px);background-attachment:fixed}
+[data-skin=savannah] .card,[data-skin=savannah] .azcard,[data-skin=savannah] .qz,[data-skin=savannah] .vcard,[data-skin=savannah] .thc{background:linear-gradient(180deg,#1e140c,#180f09);border-color:#3a2818}
+[data-skin=savannah] .card::before{content:"";position:absolute;left:18px;right:18px;top:0;height:3px;border-radius:0 0 3px 3px;background:repeating-linear-gradient(90deg,#f59e0b 0 10px,#e2553a 10px 20px,#1a110b 20px 24px);opacity:.55}
+[data-skin=savannah] .side{background:linear-gradient(180deg,#180e07,#0f0906)!important;border-right-color:#2c1d11!important}
+[data-skin=savannah] .side .brand .logo,[data-skin=savannah] .lockart .logo,[data-skin=savannah] .cplogo{background:linear-gradient(135deg,#f59e0b,#e2553a)}
+[data-skin=savannah] .side nav a.on{background:linear-gradient(90deg,#f59e0b26,transparent)!important;color:#fbbf24!important}[data-skin=savannah] .side nav a.on:before{background:#f59e0b;box-shadow:0 0 12px #f59e0b}
+[data-skin=savannah] .btn:not(.ghost):not(.danger):not(.danger8){background:linear-gradient(135deg,#f59e0b,#ea7a2a);border-color:#f59e0b;color:#1a0d03}
+[data-skin=savannah] .hero6,[data-skin=savannah] .hero6.prem,[data-skin=savannah] .lv-hero,[data-skin=savannah] .welcome{background:radial-gradient(600px 300px at 0% 0%,#f59e0b33,transparent 60%),radial-gradient(700px 360px at 100% 100%,#e2553a40,transparent 60%),linear-gradient(135deg,#1c0f07,#2a170b 55%,#3a1a0e)}
+[data-skin=savannah] .hero6.prem{background:radial-gradient(600px 300px at 0% 0%,#f59e0b33,transparent 60%),radial-gradient(700px 360px at 100% 100%,#e2553a40,transparent 60%),linear-gradient(135deg,#1c0f07,#2a170b 55%,#3a1a0e) padding-box,conic-gradient(from var(--ang),#f59e0b88,#e2553aaa,#fde68a55,#f59e0b88) border-box}
+[data-skin=savannah] .hero6:before{background-image:repeating-linear-gradient(60deg,#ffffff07 0 2px,transparent 2px 26px),repeating-linear-gradient(-60deg,#ffffff07 0 2px,transparent 2px 26px)}
+[data-skin=savannah] .h6main .eyebrow,[data-skin=savannah] .lv-hero .eyebrow{color:#fcd34d}[data-skin=savannah] .seg.now,[data-skin=savannah] .h6main .seg.now{background:#f59e0b40}
+[data-skin=savannah] #g6grad stop:last-child{stop-color:#fbbf24}[data-skin=savannah] .gauge6 .gg{fill:#fcd34d}
+[data-skin=savannah] .lockart{background:radial-gradient(700px 500px at 20% 20%,#f59e0b2e,transparent 60%),radial-gradient(700px 500px at 90% 90%,#e2553a3a,transparent 60%),linear-gradient(160deg,#1a0d05,#2a160a 60%,#3a1a0e)}
+[data-skin=savannah] #lock.rl8 .btn{background:linear-gradient(135deg,#f59e0b,#ea7a2a);color:#1a0d03}[data-skin=savannah] #lock.rl8 .box h1:before{background:linear-gradient(90deg,#f59e0b,#e2553a)}
+[data-skin=savannah] #copilot header{background:linear-gradient(135deg,#2a160a,#3a1a0e)!important}[data-skin=savannah] .msg.me{background:linear-gradient(135deg,#f59e0b,#ea7a2a)}
+[data-skin=savannah] header h1{color:#fde7c7}
+/* lock screen follows the skin chosen last time */
+[data-skin=hud] #lock.rl8 .btn{background:linear-gradient(135deg,#22d3ee,#38bdf8)}
+
+/* ---- rail (collapsed) sidebar ---- */
+#railbtn{margin-left:auto;width:28px;height:28px;border-radius:8px;border:1px solid #1f2e48;background:#0f1b2e;color:#b6c2d4;cursor:pointer;font-size:16px;line-height:1}
+body.navrail .side{width:76px;padding:14px 10px}body.navrail .side .brand{flex-direction:column;gap:8px;padding:4px 0 12px}body.navrail .side .brand>span:not(.logo){display:none}
+body.navrail .side nav a{justify-content:center;padding:9px 0!important}body.navrail .side nav a span,body.navrail .side nav a .nb{display:none}
+body.navrail .side nav a .nb:not([data-new]){display:block;position:absolute;top:2px;right:4px;min-width:0;padding:0 4px;font-size:9px}
+body.navrail .side nav .grp{font-size:0;margin:8px 6px;height:1px;background:#1f2e48;padding:0}body.navrail .side nav .grp:after{display:none}body.navrail .side nav .grp.shut+.items{display:flex}
+body.navrail .side .foot small,body.navrail .skinpick span{display:none}body.navrail .skinpick{flex-direction:column}body.navrail #sidebtns{flex-direction:column}
+body.navrail .side nav a.on:before{left:-10px}
+@media print{.azsteps,.azfoot,.azside{display:none!important}}
+/* fixes: only the page's own top bar is sticky; skin cards win over the generic dark card */
+.az header,.qz header,.azhead{position:static!important;top:auto;z-index:auto;padding:0!important;background:none!important;backdrop-filter:none!important;-webkit-backdrop-filter:none!important;border:0!important;box-shadow:none!important}
+.az header.azhead{display:block}.qz header{display:flex}
+.side .brand small{white-space:nowrap;letter-spacing:.1em}
+:root[data-skin=savannah] .card,:root[data-skin=savannah] .azcard,:root[data-skin=savannah] .qz,:root[data-skin=savannah] .azlive,:root[data-skin=savannah] .vcard,:root[data-skin=savannah] .thc,:root[data-skin=savannah] .lvt,:root[data-skin=savannah] .pil{background:linear-gradient(180deg,#1f150d,#180f09);border-color:#3a2818}
+:root[data-skin=hud] .card,:root[data-skin=hud] .azcard,:root[data-skin=hud] .qz,:root[data-skin=hud] .azlive,:root[data-skin=hud] .vcard,:root[data-skin=hud] .thc{background:linear-gradient(180deg,#0c1527,#091121);border-color:#18263f}
+:root[data-skin=savannah] .lvw.crit{background:color-mix(in srgb,#ef4444 9%,#1a110b)!important}
+:root[data-skin=savannah] .azsteps,:root[data-skin=hud] .azsteps{background:linear-gradient(var(--bg) 75%,transparent)}
+
